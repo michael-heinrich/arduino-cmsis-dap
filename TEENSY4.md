@@ -57,3 +57,11 @@ openocd -f interface/cmsis-dap.cfg -f target/<target>.cfg
 
 Start with a conservative SWD speed (for example 1 MHz) until the wiring and
 target connection are verified.
+
+## Battery switch pulse output
+
+Connect Teensy pin 2 to the switch's PB7 input with a common ground.
+Pin 2 starts low. Run `python3 scripts/set-pwm.py 1500` to generate
+1500 µs high pulses at 50 Hz. Widths from 900 to 2100 µs are accepted.
+The timer continues after the command exits. Use `python3 scripts/set-pwm.py 0`
+to stop pulses and drive the pin low.

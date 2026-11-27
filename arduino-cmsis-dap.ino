@@ -96,6 +96,13 @@ void setup() {
   Serial.begin(115200);
 #endif
 
+#if defined(ARDUINO_TEENSY40)
+  digitalWrite(2, LOW);
+  pinMode(2, OUTPUT);
+  analogWriteFrequency(2, 50);
+  analogWriteResolution(16);
+#endif
+
   DAP_Setup();
 
 #ifdef HIDPROJECT_RAWHID

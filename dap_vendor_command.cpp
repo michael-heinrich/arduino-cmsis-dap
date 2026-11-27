@@ -37,6 +37,24 @@ uint32_t DAP_ProcessVendorCommand(uint8_t *request, uint8_t *response) {
         return 1;
     }
 
+#if defined(ARDUINO_TEENSY40)
+    if (*request == ID_DAP_Vendor2) {
+        const uint16_t widthUs = request[1] | (request[2] << 8);
+        response[0] = ID_DAP_Vendor2;
+        response[1] = DAP_OK;
+        if (widthUs == 0) {
+            digitalWrite(2, LOW);
+            pinMode(2, OUTPUT);  // Return the pin from FlexPWM to GPIO.
+        } else if (widthUs >= 900 && widthUs <= 2100) {
+            // Convert high time in a 20 ms period to rounded 16-bit duty.
+            analogWrite(2, (widthUs * 65536UL + 10000) / 20000);
+        } else {
+            response[1] = DAP_ERROR;
+        }
+        return 2;
+    }
+#endif
+
     *response = ID_DAP_Invalid;
     return 1;
 }
